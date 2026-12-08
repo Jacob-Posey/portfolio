@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposal Writing Sample | Jacob T. Posey</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="site-brand" href="index.html">Jacob T. Posey</a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="instructions.html">Instructions</a></li>
+          <li><a href="professional.html">Professional Materials</a></li>
+          <li><a href="proposal.html" aria-current="page">Proposal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1>Proposal Writing Sample</h1>
+      <p class="page-subtitle">ENC 3241: Writing for the Technical Professional &middot; Project 3 Final Proposal</p>
+    </div>
+
+    <section class="sample-intro" aria-label="Writing Sample Context">
+      <h2>About This Writing Sample</h2>
+      <p>This page displays my finalized proposal writing sample from ENC 3241 at UCF, written in the format of a Student Research Grant proposal for the UCF Showcase of Undergraduate Research Excellence (SURE). It proposes an experimental study evaluating input latency, CPU and RAM overhead, and usability of the Deskflow software KVM switch across Fedora Linux and Windows 11. This document is presented as an example of my persuasive technical writing, research planning, and budget justification.</p>
+    </section>
+
+    <article class="card prose">
+      <h2>Seamless Boundaries: Evaluating Latency, Resource Allocation, Security, and Usability in Cross Platform Software KVMs</h2>
+      <p><strong>Author:</strong> Jacob Posey &middot; <strong>Faculty Mentor:</strong> Professor Arup Guha</p>
+
+      <h3>Project Objective or Aim</h3>
+      <p>This research evaluates the performance of software based Keyboard, Video, and Mouse (KVM) switches, specifically Deskflow, across mixed Linux and Windows environments. The project asks two main questions: How do changes in network traffic affect input latency? And how much memory and CPU do these programs consume during heavy cross platform development? The study tracks packet transmission delays and hardware resource allocation to see if these tools can handle demanding workloads. By measuring these specific factors, the research will determine if software KVMs are actually a reliable, low latency substitute for physical hardware switches in multi OS setups.</p>
+
+      <h3>Project Background and Significance</h3>
+      <p>Testing software across different operating systems usually requires working on at least two separate physical computers at once. A standard setup often pairs a Linux machine, like Fedora, with a Windows desktop. Software KVMs let developers control both systems using one mouse and keyboard over a Local Area Network (LAN), saving desk space and money compared to buying a physical switch. However, sending real time inputs over a network introduces risks. Delays, dropped packets, and background processing demands can easily interrupt sensitive tasks like compiling code.</p>
+      <p>This study matters because it could streamline how students and professionals build their workstations. Plenty of research already looks at network latency in cloud computing or online gaming, but there is very little real world data on local input sharing tools used in heavy development environments. If software KVMs prove they can keep latency and memory usage low under pressure, they could become the standard for computer labs and tech companies, cutting down on electronic waste. This is particularly relevant for computer science students at the University of Central Florida, who constantly switch between university Linux servers (like Eustis) and local Windows machines.</p>
+      <p>The project relies on systems performance evaluation principles, focusing on computer organization and network architecture. It will measure system overhead, specifically CPU and RAM, alongside network transmission delays like ping, jitter, and packet loss. Analyzing how inputs are serialized, sent across a local network, and unpacked by the receiving OS helps pinpoint performance bottlenecks. Tracking these applications for potential memory leaks during extended use also ties directly back to core computer science concepts.</p>
+
+      <h3>Research Methods</h3>
+      <p>The project uses a quantitative, experimental design over the Spring semester to test software KVM latency and resource demands. The process breaks down into three phases: setup, data collection, and analysis.</p>
+      <p>First, the testing environment requires an isolated Local Area Network (LAN) running through a dedicated gigabit router to block outside network noise. The setup includes a Fedora Linux laptop and a Windows 11 desktop, both wired via Ethernet for maximum stability. Deskflow will be installed to share inputs between the two systems.</p>
+      <p>Data collection relies on Wireshark for network packet analysis and native OS monitors (including Valgrind) to track system resources. Custom C scripts will simulate constant, rapid mouse and keyboard inputs. While these scripts run, the monitoring tools will log the exact transmission times and hardware usage. To mirror actual developer workflows, the test runs under three different network states: completely idle, moderate traffic from video streaming, and heavy traffic from large file transfers.</p>
+      <p>Finally, statistical software will process the raw logs to find the average latency, standard deviation, and maximum memory spikes across each network condition.</p>
+
+      <h3>Timeline (Spring Semester)</h3>
+      <ul>
+        <li><strong>Weeks 1 to 3:</strong> Purchase the necessary network hardware (router, cables) and wire the isolated LAN between the Windows and Linux computers.</li>
+        <li><strong>Weeks 4 to 6:</strong> Write and test the C input scripts, then install and configure Wireshark and the memory trackers.</li>
+        <li><strong>Weeks 7 to 10:</strong> Run the tests across the idle, moderate, and heavy network loads, collecting all raw data.</li>
+        <li><strong>Weeks 11 to 13:</strong> Process the data to spot latency patterns and resource limits.</li>
+        <li><strong>Weeks 14 to 16:</strong> Write the final research paper and turn the data into graphs for the presentation.</li>
+      </ul>
+
+      <h3>Expected Outcome</h3>
+      <p>The main result of this project will be a research article formatted for a systems engineering or undergraduate computer science journal. The data and methods will also be condensed into an academic poster for the UCF Showcase of Undergraduate Research Excellence (SURE) in the spring. Finally, a shorter technical white paper will be shared on developer blogs to give users practical advice on configuring their own software KVMs.</p>
+      <p>This work contributes specific, measurable data to the field of systems architecture. While it is common knowledge that network traffic causes jitter, this study measures exactly how many milliseconds of delay are added to a keystroke, and how much RAM is consumed buffering those inputs. This gives open source developers clear targets for improving their software and proves whether software KVMs belong in professional engineering setups.</p>
+      <p>For the UCF Department of Computer Science, the benefits are immediate. Students often struggle to juggle multiple devices for classes that require both Windows and Linux. A data backed review of software KVMs gives students a low cost, efficient way to build a multi OS workspace without buying extra hardware. The project also serves as a practical example of how core UCF coursework, such as C memory management and network protocols, applies to everyday tech problems.</p>
+
+      <h3>Literature Review</h3>
+      <ul>
+        <li>Cardwell, N., Savage, S., &amp; Anderson, T. (2000). Modeling TCP latency. <em>IEEE INFOCOM 2000. Conference on Computer Communications. Nineteenth Annual Joint Conference of the IEEE Computer and Communications Societies</em>, 3, pp. 1742 to 1751.</li>
+        <li>Chung, K., &amp; Lee, J. (2018). Latency analysis of software defined networking for local area networks. <em>Journal of Network and Computer Applications</em>, 105, pp. 78 to 89.</li>
+        <li>Gregg, B. (2020). <em>Systems performance: Enterprise and the cloud</em> (2nd ed.). Addison Wesley Professional.</li>
+        <li>Kurose, J. F., &amp; Ross, K. W. (2020). <em>Computer networking: A top down approach</em> (8th ed.). Pearson.</li>
+        <li>Smith, J. E., &amp; Nair, R. (2005). <em>Virtual machines: Versatile platforms for systems and processes</em>. Elsevier.</li>
+        <li>Tanenbaum, A. S., &amp; Wetherall, D. J. (2011). <em>Computer networks</em> (5th ed.). Prentice Hall.</li>
+        <li>Wang, Y., &amp; Chen, X. (2019). Performance evaluation of cross platform resource sharing mechanisms. <em>IEEE Transactions on Parallel and Distributed Systems</em>, 30(4), pp. 890 to 903.</li>
+      </ul>
+
+      <h3>Preliminary Work and Experience</h3>
+      <p>I am prepared for this project through a combination of coursework and hands on system configuration. As a Computer Science major taking Computer Science 1 (COP 3502C) and Digital Logic and Computer Organization (CDA 3103C), I have strong foundational knowledge. Recent assignments required heavy C programming and using tools like Valgrind to trace memory leaks in Linux terminal environments.</p>
+      <p>Outside of class, my daily setup includes a Fedora Linux laptop and a Windows 11 PC. Past projects involve writing custom NetworkManager configurations and SSH key authentication to connect these exact systems. This project was inspired by my own experience using Deskflow to control both operating systems. Familiarity with the software itself, combined with the technical background to troubleshoot network hardware, provides a solid base for running this evaluation.</p>
+
+      <h3>IRB / IACUC Statement</h3>
+      <p>This project strictly evaluates computer hardware, software, and local networking protocols. It does not involve any human or animal subjects, so IRB or IACUC approval is not required.</p>
+
+      <h3>Budget</h3>
+      <p>The project requires <strong>$500.00</strong>, well under the $1,500.00 limit. This funding covers the hardware needed for an isolated network and the software licenses for packet analysis. Table 1 breaks down the specific costs.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption><strong>Table 1: Itemized Project Budget</strong></caption>
+          <thead>
+            <tr>
+              <th scope="col">Item / Resource</th>
+              <th scope="col">Description</th>
+              <th scope="col">Estimated Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dedicated Gigabit Network Router</td>
+              <td>Creates an isolated, zero interference LAN environment for testing network latency without external variables.</td>
+              <td>$150.00</td>
+            </tr>
+            <tr>
+              <td>Premium Packet Analyzer License</td>
+              <td>Advanced network protocol software for capturing and logging microsecond level packet delays and jitter.</td>
+              <td>$200.00</td>
+            </tr>
+            <tr>
+              <td>1TB External Solid State Drive (SSD)</td>
+              <td>High speed external storage required for holding and transferring large packet capture (PCAP) data logs.</td>
+              <td>$85.00</td>
+            </tr>
+            <tr>
+              <td>CAT6 Ethernet Cables (5 pack)</td>
+              <td>High throughput cabling to ensure baseline hardware connectivity between the testing machines.</td>
+              <td>$25.00</td>
+            </tr>
+            <tr>
+              <td>Academic Poster Printing</td>
+              <td>High quality, large format printing for the UCF SURE presentation.</td>
+              <td>$40.00</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">Total</td>
+              <td>$500.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Jacob T. Posey &middot; Orlando, FL &middot; ENC 3241 Technical Writing Portfolio (UCF)</p>
+    <p>
+      <a href="index.html">Home</a> &middot;
+      <a href="instructions.html">Instructions</a> &middot;
+      <a href="professional.html">Professional Materials</a> &middot;
+      <a href="proposal.html">Proposal</a>
+    </p>
+  </footer>
+</body>
+</html>

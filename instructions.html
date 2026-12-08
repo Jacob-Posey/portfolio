@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instructions Writing Sample | Jacob T. Posey</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="site-brand" href="index.html">Jacob T. Posey</a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="instructions.html" aria-current="page">Instructions</a></li>
+          <li><a href="professional.html">Professional Materials</a></li>
+          <li><a href="proposal.html">Proposal</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="page-header">
+      <h1>Instructions Writing Sample</h1>
+      <p class="page-subtitle">ENC 3241: Writing for the Technical Professional &middot; Project 1</p>
+    </div>
+
+    <section class="sample-intro" aria-label="Writing Sample Context">
+      <h2>About This Writing Sample</h2>
+      <p>This page presents a revised technical writing sample I created for ENC 3241 (Writing for the Technical Professional) at UCF. The assignment required designing a clear, user tested procedural guide for computer science students and novice Linux users who want to automate nightly folder backups using Bash scripting and <code>cron</code>. I structured the guide with one action per step, explicit verification checks, upfront safety warnings, and a concise troubleshooting glossary.</p>
+    </section>
+
+    <article class="card prose">
+      <h2>How to Automate Folder Backups in the Linux Terminal</h2>
+      <p><strong>Author:</strong> Jacob Posey</p>
+
+      <h3>Introduction</h3>
+      <p>Accidental file deletions, system crashes, or corrupted directories can destroy hours of coursework and research. While cloud storage provides a useful backup layer, learning to automate local backups directly in the Linux terminal gives you direct control over your files and creates a reliable safety net that runs quietly in the background.</p>
+      <p>In this guide, you will set up a practice workspace, write and test a Bash script that compresses a folder into a timestamped archive with <code>tar</code>, and schedule it to run automatically every night with <code>cron</code>. The entire setup takes about 10 to 15 minutes and requires no administrator (<code>sudo</code>) privileges.</p>
+
+      <h3>Tools Required</h3>
+      <ul>
+        <li><strong>A Linux environment:</strong> Any standard distribution (such as Ubuntu, Fedora, or Debian) or Windows Subsystem for Linux (WSL).</li>
+        <li><strong>A terminal emulator:</strong> The default command line interface running the Bash shell.</li>
+        <li><strong>Built in utilities:</strong> <code>nano</code> (text editor), <code>tar</code> (archiving tool), <code>chmod</code> (permission manager), and <code>cron</code> (task scheduler), which are preinstalled on most distributions.</li>
+      </ul>
+
+      <div class="callout-caution" role="note">
+        <strong>Caution:</strong> Verify all directory paths and command syntax before running archiving commands. An incorrect path can overwrite existing files or fill your drive with unintended archives.
+      </div>
+
+      <h3>Phase 1: Set Up Your Workspace</h3>
+      <ol>
+        <li>Launch your Linux terminal from the application menu or by pressing <strong>Ctrl + Alt + T</strong>.</li>
+        <li>Create two new directories in your home folder, one for sample project files and one to store your backups, by running:
+          <pre><code>mkdir -p ~/my_project ~/backups</code></pre>
+        </li>
+        <li>Generate two empty sample files inside the <code>my_project</code> folder to serve as test data:
+          <pre><code>touch ~/my_project/notes.txt ~/my_project/report.txt</code></pre>
+        </li>
+        <li>Verify that both directories and sample files exist by listing their contents:
+          <pre><code>ls -la ~/my_project ~/backups</code></pre>
+        </li>
+      </ol>
+
+      <div class="callout-check">
+        <strong>Check your output:</strong> Confirm that <code>notes.txt</code> and <code>report.txt</code> appear inside <code>my_project</code> and that <code>backups</code> is empty.
+      </div>
+
+      <figure class="terminal-figure">
+        <pre><code>jacob@fedora:~$ mkdir -p ~/my_project ~/backups
+jacob@fedora:~$ touch ~/my_project/notes.txt ~/my_project/report.txt
+jacob@fedora:~$ ls -la ~/my_project ~/backups
+/home/jacob/backups:
+total 0
+drwxr-xr-x. 1 jacob jacob    0 Dec  4 22:20 .
+drwx------. 1 jacob jacob 2200 Dec  4 22:20 ..
+
+/home/jacob/my_project:
+total 0
+drwxr-xr-x. 1 jacob jacob   38 Dec  4 22:20 .
+drwx------. 1 jacob jacob 2200 Dec  4 22:20 ..
+-rw-r--r--. 1 jacob jacob    0 Dec  4 22:20 notes.txt
+-rw-r--r--. 1 jacob jacob    0 Dec  4 22:20 report.txt</code></pre>
+        <figcaption>Figure 1: Terminal output confirming the sample project files and empty backups folder.</figcaption>
+      </figure>
+
+      <h3>Phase 2: Write the Backup Script</h3>
+      <ol start="5">
+        <li>Open a new script file named <code>backup.sh</code> in the <code>nano</code> text editor:
+          <pre><code>nano ~/backup.sh</code></pre>
+        </li>
+        <li>Type the following four lines exactly as shown to declare the Bash interpreter, generate a date stamp, compress your project folder, and print a confirmation message:
+          <pre><code>#!/bin/bash
+DATE=$(date +%Y-%m-%d_%H-%M)
+tar -czf "$HOME/backups/project_backup_$DATE.tar.gz" -C "$HOME" my_project
+echo "Backup completed on $DATE"</code></pre>
+        </li>
+        <li>Save the script inside <code>nano</code>:
+          <ol type="a">
+            <li>Press <strong>Ctrl + O</strong> to write the file to disk.</li>
+            <li>Press <strong>Enter</strong> to confirm the filename <code>backup.sh</code>.</li>
+          </ol>
+        </li>
+        <li>Exit <code>nano</code> and return to the command prompt by pressing <strong>Ctrl + X</strong>.</li>
+      </ol>
+
+      <figure class="terminal-figure">
+        <pre><code>  GNU nano 7.2               /home/jacob/backup.sh
+#!/bin/bash
+DATE=$(date +%Y-%m-%d_%H-%M)
+tar -czf "$HOME/backups/project_backup_$DATE.tar.gz" -C "$HOME" my_project
+echo "Backup completed on $DATE"</code></pre>
+        <figcaption>Figure 2: The completed four line backup.sh script in nano before saving.</figcaption>
+      </figure>
+
+      <h3>Phase 3: Make the Script Executable and Test It</h3>
+      <ol start="9">
+        <li>Grant execution permissions to <code>backup.sh</code> so Linux can run it as a program:
+          <pre><code>chmod +x ~/backup.sh</code></pre>
+        </li>
+        <li>Run the script manually to verify that it executes without errors:
+          <pre><code>~/backup.sh</code></pre>
+          <div class="callout-check">
+            <strong>Check your output:</strong> Confirm the terminal prints <code>Backup completed on</code> followed by the current date and time.
+          </div>
+        </li>
+        <li>List the contents of your <code>backups</code> folder to verify that the compressed archive was created:
+          <pre><code>ls -lh ~/backups</code></pre>
+          <div class="callout-check">
+            <strong>Check your output:</strong> Confirm a nonempty file named <code>project_backup_YYYY-MM-DD_HH-MM.tar.gz</code> appears in the list.
+          </div>
+        </li>
+      </ol>
+
+      <figure class="terminal-figure">
+        <pre><code>jacob@fedora:~$ chmod +x ~/backup.sh
+jacob@fedora:~$ ~/backup.sh
+Backup completed on 2026-12-04_22-24
+jacob@fedora:~$ ls -lh ~/backups
+total 4.0K
+-rw-r--r--. 1 jacob jacob 169 Dec  4 22:24 project_backup_2026-12-04_22-24.tar.gz</code></pre>
+        <figcaption>Figure 3: Running backup.sh manually and verifying the generated .tar.gz archive.</figcaption>
+      </figure>
+
+      <h3>Phase 4: Schedule the Automated Backup with cron</h3>
+      <ol start="12">
+        <li>Open your personal crontab file in <code>nano</code>:
+          <pre><code>EDITOR=nano crontab -e</code></pre>
+        </li>
+        <li>Move the cursor to the bottom of the file using the down arrow key.</li>
+        <li>Add the following line to run your backup nightly at 11:00 p.m. and record output to a log file:
+          <pre><code>0 23 * * * /bin/bash $HOME/backup.sh &gt;&gt; $HOME/backups/backup.log 2&gt;&amp;1</code></pre>
+          <p><em>Note:</em> The five fields (<code>0 23 * * *</code>) represent minute 0, hour 23 (11:00 p.m.), every day of the month, every month, and every day of the week.</p>
+        </li>
+        <li>Save and exit <code>nano</code> by pressing <strong>Ctrl + O</strong>, <strong>Enter</strong>, and <strong>Ctrl + X</strong>.</li>
+        <li>Verify that your scheduled job is saved by listing your active cron entries:
+          <pre><code>crontab -l</code></pre>
+        </li>
+      </ol>
+
+      <figure class="terminal-figure">
+        <pre><code>jacob@fedora:~$ crontab -l
+0 23 * * * /bin/bash $HOME/backup.sh &gt;&gt; $HOME/backups/backup.log 2&gt;&amp;1</code></pre>
+        <figcaption>Figure 4: Output of <code>crontab -l</code> confirming the nightly 11:00 p.m. backup job.</figcaption>
+      </figure>
+
+      <h3>Conclusion and Troubleshooting</h3>
+      <p>Your Linux system will now archive <code>my_project</code> automatically every night at 11:00 p.m. and record each run in <code>~/backups/backup.log</code>. To restore an archive later, extract it by running <code>tar -xzf ~/backups/your_file.tar.gz -C ~</code>. Once you are comfortable with this workflow, edit <code>~/backup.sh</code> to back up an active coursework folder or adjust the cron schedule to run weekly.</p>
+      <p>If you run into problems, check these common fixes:</p>
+      <ul>
+        <li><strong>"Permission denied" error:</strong> Run <code>chmod +x ~/backup.sh</code> again to ensure execution permissions are enabled.</li>
+        <li><strong>No scheduled archive appears:</strong> Inspect the log with <code>cat ~/backups/backup.log</code>, confirm the scheduler is active with <code>service cron status</code>, and check folder paths inside <code>nano ~/backup.sh</code>.</li>
+        <li><strong>"No such file or directory" error:</strong> Verify that the spelling and capitalization of <code>my_project</code> and <code>backups</code> match your actual directories.</li>
+      </ul>
+
+      <h3>Glossary</h3>
+      <ul>
+        <li><strong>Archive (.tar.gz):</strong> A single compressed file that bundles multiple files and directories together to save storage space and simplify file management.</li>
+        <li><strong>Bash Script:</strong> A plain text file containing a sequence of Linux shell commands that execute in order when run.</li>
+        <li><strong>chmod:</strong> A command line utility used to modify read, write, and execute permissions on files and directories.</li>
+        <li><strong>cron / crontab:</strong> A background daemon service (<code>cron</code>) and user schedule table (<code>crontab</code>) that run commands automatically at scheduled intervals.</li>
+        <li><strong>Shebang (<code>#!/bin/bash</code>):</strong> The first line of an executable script that tells Linux which command interpreter to use when running the file.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Jacob T. Posey &middot; Orlando, FL &middot; ENC 3241 Technical Writing Portfolio (UCF)</p>
+    <p>
+      <a href="index.html">Home</a> &middot;
+      <a href="instructions.html">Instructions</a> &middot;
+      <a href="professional.html">Professional Materials</a> &middot;
+      <a href="proposal.html">Proposal</a>
+    </p>
+  </footer>
+</body>
+</html>
